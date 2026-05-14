@@ -1,67 +1,135 @@
-# 90-Day AI Agents Learning System
+# Micro-Learning
 
-A personal micro-learning system that an AI coding agent guides me through, one day at a time. ~10 minutes per weekday, longer on Sundays. The curriculum is in `plan/agents-90-day-plan.md`. The coach reads the rest of this directory to know how to work with me.
+A template for daily learning projects coached by an AI agent. ~10 minutes per weekday. The agent fetches the day's resource, presents the actual prose right in chat, runs a small exercise, and logs everything to a journal. You just read and think.
+
+Drop in any curriculum. The system runs the same.
+
+## What "micro-learning" means here
+
+- **Daily, not weekly.** Ten 10-minute slots beat one 60-minute slot you'll skip.
+- **One resource per day.** Not a survey of five things. One canonical source.
+- **Inline reading.** The agent fetches the resource and presents the prose in the chat — no tabs, no PDFs, no hunting for URLs.
+- **A small exercise per day.** A sentence, a sketch, a list. Reading without active recall is mostly forgetting.
+- **Honest pushback.** When your answer is shallow, the coach says so. One pass, no grinding.
+- **A journal that compounds.** Every day's reading + your response gets saved to `journal/day-NNN.md`. By the end you have a personal textbook of what you actually learned, not what you scrolled past.
+
+## What this is good for
+
+Anywhere daily consistency + active recall beats sporadic deep dives. Some examples:
+
+- Technical depth (AI agents, distributed systems, a new language)
+- Domain onboarding (a new industry, a regulatory landscape, a research area)
+- Writing practice (daily prompts, style studies)
+- A book, broken into one section per day
+- Re-reading classics with structured engagement
+
+Where it's *not* a fit: skills that need real-world practice over content consumption (sports, instruments, public speaking). You can use this for the theory layer of those, but it doesn't replace the practice.
+
+## Directory layout
+
+```
+.
+├── README.md           ← you are here
+├── AGENTS.md           ← instructions for the coach agent
+├── CLAUDE.md           ← Claude-specific overrides (very short)
+├── plan/
+│   └── <topic>-plan.md ← the curriculum (one file)
+├── state/
+│   └── progress.json   ← your progress (created on first run)
+└── journal/
+    └── day-NNN.md      ← your writing, one per session
+```
+
+Use one directory per topic. For multiple micro-learning projects, fork this structure into separate directories:
+
+```
+~/learning/
+├── agents/      ← one project
+├── writing/     ← another
+└── spanish/     ← another
+```
+
+Each directory is self-contained. The `AGENTS.md`, `CLAUDE.md`, and `README.md` files are identical across them. Only `plan/` differs.
 
 ## Quickstart
 
 ```bash
-# 1. Drop this directory somewhere persistent
-mv learning ~/learning
-cd ~/learning
+# 1. Fork this template into a directory for your topic
+cp -r learning ~/learning/<topic>
+cd ~/learning/<topic>
 
-# 2. Set up env
-cp .env.example .env
-# edit .env to match your paths
+# 2. Put your plan file in plan/
+# (replace the existing one or write your own — see the plan format below)
 
-# 3. Initialize state (only first time)
-cp state/progress.example.json state/progress.json
+# 3. Open in your AI agent of choice
+claude   # or cursor ., or your editor's agent
 
-# 4. Start a session — open this directory in Claude Code (or your agent of choice)
-cd ~/learning
-claude
-# then: "let's do today"
+# 4. Start a session
+"let's do today"
 ```
 
-The agent reads `AGENTS.md` (universal) and `CLAUDE.md` (Claude-specific overrides), figures out the current day from `state/progress.json`, pulls the day's lesson from `plan/agents-90-day-plan.md`, runs the session, and writes my response to `journal/day-NNN.md`.
+On first run the agent creates `state/progress.json` and starts at Day 1. After that, "today" picks up where you left off.
 
-## What's in this directory
+If you don't have a coding agent set up, you can run the system manually:
 
-| File | Purpose |
-|---|---|
-| `README.md` | This file. Project orientation. |
-| `AGENTS.md` | How any agent should run a learning session with me. |
-| `CLAUDE.md` | Claude-specific overrides to AGENTS.md. |
-| `DESIGN.md` | The *why* behind the curriculum and the coach design. |
-| `SPEC.md` | File formats, session protocol, state schema. |
-| `ROADMAP.md` | The six phases with exit criteria. |
-| `CONTRIBUTING.md` | How I (the human) modify the curriculum over time. |
-| `.env.example` | Configuration template. |
-| `plan/agents-90-day-plan.md` | The actual day-by-day curriculum. |
-| `state/progress.json` | Current day, completion log. |
-| `journal/day-NNN.md` | My writing for each session. One per day. |
+1. Open the plan file, find your day
+2. Search for the resource, read it
+3. Write your lock-in response in `journal/day-NNN.md`
+4. Track progress however you like
 
-## How a session works
+The agent removes friction; the system stands alone.
 
-1. I open the directory in an agent (Claude Code, Cursor, etc.).
-2. I say "let's go" or "today" or similar.
-3. Agent reads state, finds today's day, reads that day's entry from the plan.
-4. Agent tells me the topic and resource in 2-3 lines. Then waits.
-5. I go read the resource (or do the build, or write the synthesis).
-6. I come back. Agent runs the lock-in exercise. If my answer is shallow, it pushes back.
-7. Agent writes the result to `journal/day-NNN.md` and updates `state/progress.json`.
-8. Session ends.
+## Writing your own plan
 
-Total time most days: 5-15 minutes. Sundays: 20-30 minutes. Build days: ~90 minutes (and the agent steps out unless I ask for help).
+A plan file is a markdown document where each day is a numbered block with three elements: a topic, a resource, and an exercise. The agent looks for these and runs each day in turn.
 
-## Conventions
+Minimal day format:
 
-- **Days are numbered, not dated.** `day-001`, `day-007`, `day-090`. The plan doesn't care what calendar day it is — only what learning day.
-- **Streak doesn't matter.** Missing days is fine. The coach won't moralize. Just resume.
-- **Completion ≠ comprehension.** Box-ticking is showing up. The lock-in response is the real signal.
-- **The plan is mine.** I edit it freely via `CONTRIBUTING.md`. The agent doesn't.
+```markdown
+- [ ] **Day N — [Theme]**
+  Read: [Resource — author/title, no URL needed]
+  Why: [One-sentence motivation, optional]
+  Lock it in: [The exercise — one sentence to write, one thing to sketch, etc.]
+```
 
-## When this is "done"
+The agent will find the resource on the web. The "lock it in" prompt is what gets run as the exercise at the end of the session.
 
-Day 90 is not the end. It's a checkpoint. The README at the end of the plan describes post-90 practice.
+### Special day types (optional)
 
-If I want to restart with a different focus (e.g., "60 days deep on evals") I fork this directory and edit the plan.
+If your plan uses these, mark them in the header. The agent handles each differently:
+
+- **Synthesis days** (`🟢 SYNTHESIS` or just `SYNTHESIS` in the header) — no resource fetched; you write in your own words; the agent gives targeted feedback. Typically every 7th day.
+- **Build days** (`🔨 BUILD` or `BUILD` in the header) — the spec is in the body; the agent steps out and lets you work; runs a 5-min debrief when you return.
+
+If your plan doesn't use these, every day runs as a regular session.
+
+### Plan design principles (recommended, not enforced)
+
+These are what makes the system actually work, based on the original AI agents curriculum. Borrow what fits:
+
+1. **One concept per day.** Don't try to cover three things. If a topic is bigger than ~10 minutes, split it across days.
+2. **Theme weeks.** Each day should build on the previous one. Day 47 lands on top of Day 46 while it's fresh.
+3. **Phase the plan.** Group weeks into broader phases with a clear arc (foundations → applications → frontier, or whatever fits the topic). This isn't visible to the runtime but helps you when designing.
+4. **Sundays are different.** Build a synthesis day into every seventh slot. The act of *writing* about the week is where the learning actually consolidates.
+5. **Periodic build/practice days.** Every 2-3 weeks, replace a reading day with a hands-on application of what's accumulated. Calories without exercise produce nothing.
+6. **Sequence ruthlessly.** Topic A before B because B requires A. Don't shuffle for variety.
+7. **Curate hard.** One canonical source per day. Don't list three alternatives. Decisiveness is the value-add.
+
+## Customization
+
+The plan is yours. Common modifications:
+
+- **Different length.** 30 / 60 / 90 / 180 days. Just edit the plan file.
+- **Different cadence.** Five days a week instead of seven, by marking weekend days as rest.
+- **Different time budget.** Swap longer resources in or out depending on the daily target.
+- **Different focus.** Forking another plan and changing the topic is the fastest way to start.
+
+The agent operates on whatever plan you give it. It doesn't validate the topic, the length, or the design choices.
+
+## Status
+
+Personal project, opinionated, no support. Fork and remix freely. The only thing I won't change on request is the `AGENTS.md` design — it's calibrated to push back on shallow learning, and softening it would defeat the point.
+
+## Credits
+
+The pattern borrows from spaced-repetition pedagogy, the "atomic habits" framing of small daily commitments, and the standard observation that retrieval beats re-reading for memory consolidation. The agent-as-coach setup builds on the now-common practice of using AI coding assistants as structured discipline mechanisms rather than just code generators.
