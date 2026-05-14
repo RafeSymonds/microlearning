@@ -1,0 +1,16 @@
+{
+  "current_day": 2,
+  "started_at": "2026-05-13",
+  "completed_days": [
+    {
+      "day": 1,
+      "completed_at": "2026-05-13T00:00:00Z",
+      "time_spent_min": null,
+      "confidence": "low",
+      "build_skipped": false,
+      "skip_reason": null
+    }
+  ],
+  "skipped_days": [],
+  "notes": ""
+}
